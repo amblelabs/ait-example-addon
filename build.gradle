@@ -32,17 +32,20 @@ repositories {
 			includeGroup "dev.amblelabs"
 		}
 	}
-	maven {
-        url "https://maven.isxander.dev/releases"
-        content {
-            includeGroup "dev.isxander"
-        }
-    }
-	maven { url "https://api.modrinth.com/maven" }
-    maven { url "https://maven.shedaniel.me/" }
-    maven { url "https://maven.terraformersmc.com/releases/" }
-	maven { url "https://maven.blamejared.com/" }
 	maven { url "https://maven.ladysnake.org/releases" }
+    maven { url "https://maven.shedaniel.me/" }
+
+    // YACL
+    maven { url 'https://maven.isxander.dev/releases' }
+
+    // ModMenu
+    maven { url "https://maven.terraformersmc.com/releases/" }
+
+    // K9
+    maven { url "https://api.modrinth.com/maven" }
+
+    // JEI
+    maven { url "https://maven.blamejared.com/" }
 }
 
 dependencies {
