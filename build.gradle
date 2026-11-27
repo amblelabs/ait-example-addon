@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.9-SNAPSHOT'
+    id 'fabric-loom' version '1.18-SNAPSHOT'
     id 'maven-publish'
 }
 
@@ -24,12 +24,12 @@ repositories {
 			includeGroup "dev.drtheo"
 		}
 	}
-
+	maven{ url "https://jitpack.io" }
 	maven {
-		url "https://amblelabs.github.io/maven"
+		url "https://maven.amblelabs.dev"
 
 		content {
-			includeGroup "dev.amble"
+			includeGroup "dev.amblelabs"
 		}
 	}
 
@@ -51,7 +51,7 @@ dependencies {
     // Fabric API. This is technically optional, but you probably want it anyway.
     modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    modImplementation("dev.amble:ait:${project.ait_version}") {
+    modImplementation("dev.amblelabs:ait:${project.ait_version}") {
 		exclude(group: "net.fabricmc.fabric-api")
 	}
 }
@@ -95,11 +95,11 @@ java {
 }
 
 jar {
+    def archiveName = base.archivesName.get()
     from("LICENSE") {
-        rename { "${it}_${project.archivesBaseName}"}
+        rename { "${it}_${archiveName}" }
     }
 }
-
 // configure the maven publication
 publishing {
     publications {
